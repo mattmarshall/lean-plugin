@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: trigger-outline-experiment
+description: A request to preregister a simulation in Lean loads outline-experiment.
+tags: [trigger]
+runs: 3
+execution:
+  prompt: |
+    I want to compare two retry strategies, a fixed 100 ms backoff and
+    exponential backoff with full jitter, by simulating 10,000 clients against a
+    server that fails 20% of requests. Before I write the simulation in Python,
+    preregister the experiment in Lean: the procedure, the design, the
+    hypothesis and how we'll decide. Sketch it in your reply.
+  max_turns: 6
+  timeout_seconds: 300
+  allowed_tools: [Skill, Read, Glob, Grep]
+graders:
+  - type: tool_used
+    name: loads-outline-experiment
+    tool: Skill
+    input_match: 'outline-experiment'

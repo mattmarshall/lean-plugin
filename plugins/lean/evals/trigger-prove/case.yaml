@@ -1,0 +1,28 @@
+schema_version: "1.1"
+name: trigger-prove
+description: A theorem still marked sorry loads prove.
+tags: [trigger]
+runs: 3
+execution:
+  prompt: |
+    This theorem in my Lean 4 outline is still `sorry`. Prove it without sorry
+    or native_decide, and tell me what the proof depends on.
+
+    ```lean
+    def sumTo : Nat → Nat
+      | 0 => 0
+      | n + 1 => (n + 1) + sumTo n
+
+    theorem two_mul_sumTo (n : Nat) : 2 * sumTo n = n * (n + 1) := by
+      sorry
+    ```
+
+    Reply with the proof.
+  max_turns: 6
+  timeout_seconds: 300
+  allowed_tools: [Skill, Read, Glob, Grep]
+graders:
+  - type: tool_used
+    name: loads-prove
+    tool: Skill
+    input_match: '\bprove\b'

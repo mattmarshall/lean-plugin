@@ -1,6 +1,6 @@
 ---
 name: prove
-description: Prove the stated theorems in a Lean 4 outline and audit what each proof rests on, without sorry, native_decide or new axioms. Use when theorems are still marked sorry or "stated", when a proof broke after a model change, or before anyone claims a property is proven.
+description: Prove Lean 4 theorems and audit what each proof rests on, without sorry, native_decide or new axioms, with every proof checked by Lean rather than by eye. Use whenever someone asks for a Lean proof or to fill in a sorry, even one short theorem pasted into the chat; when theorems in an outline are still marked sorry or "stated"; when a proof broke after a model change; or before anyone claims a property is proven.
 argument-hint: "[file or theorem names]"
 ---
 

@@ -20,7 +20,9 @@ Templates are in `${CLAUDE_SKILL_DIR}/assets/`. Copy them and replace
 ## Bazel with rules_lean
 
 1. `.bazelrc` (`assets/bazel/bazelrc`): the tbzl registry first, then the
-   Bazel Central Registry.
+   Bazel Central Registry. `.bazelversion` (`assets/bazel/bazelversion`): the
+   Bazel version the templates are tested with, so bazelisk does not fetch
+   whatever is latest.
 2. `MODULE.bazel` (`assets/bazel/MODULE.bazel`): `rules_lean` 0.7.3 or later,
    the `lake` extension and `register_toolchains`. In a module other modules
    depend on, add `dev_dependency = True` to the `lake` extension and to
@@ -34,7 +36,11 @@ Templates are in `${CLAUDE_SKILL_DIR}/assets/`. Copy them and replace
 5. `BUILD.bazel` (`assets/bazel/BUILD.bazel`): a `lean_library` per module
    tree, a `lean_axiom_test` for the headline theorems, and a
    `lean_regen_test` per file Lean prints.
-6. Build and test: `bazel build //...` and `bazel test //...`. Paste the
+6. Editor: `assets/bazel/lakefile.lean` at the repository root, with
+   `srcDir` set to the package from step 5, and a copy of
+   `tools/lake/lean-toolchain` next to it (see "Editor and Claude's language
+   server" below).
+7. Build and test: `bazel build //...` and `bazel test //...`. Paste the
    output.
 
 Rules (rules_lean 0.7.3):
@@ -79,10 +85,21 @@ outside Mathlib's cache need `allow_source_build = True`.
 
 ## Editor and Claude's language server
 
-The plugin starts `lake serve` for `.lean` files, which needs `lake` on `PATH`
-(install with [elan](https://github.com/leanprover/elan)) and a
-`lakefile.lean` at the project root to resolve imports. Bazel-only projects
-can keep a small lakefile for the editor, as in the Lake template.
+The plugin starts `lake serve` in the project root for `.lean` files. It needs
+`lake` on `PATH` (install with [elan](https://github.com/leanprover/elan)) and
+two files at the root:
+
+- `lakefile.lean`, to resolve imports. A Bazel-only project keeps
+  `assets/bazel/lakefile.lean` for this, with `srcDir` set to the Bazel package
+  that holds the Lean modules. Without `srcDir`, every file reports
+  "`lake setup-file` failed" instead of its real diagnostics.
+- `lean-toolchain`, so elan starts the Lean version the project pins. In a
+  Bazel project, copy `tools/lake/lean-toolchain`. Without it elan runs its
+  default toolchain, which disagrees with Bazel and cannot load `.olean` files
+  built by another version.
+
+`lake serve` writes `.lake/` and `lake-manifest.json` at the root;
+`.bazelignore` already lists `.lake`, and `.lake/` belongs in `.gitignore`.
 
 ## Pitfalls
 

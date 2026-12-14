@@ -1,0 +1,18 @@
+schema_version: "1.1"
+name: trigger-lean-project
+description: Setting up a Bazel-built Lean project loads lean-project.
+tags: [trigger]
+runs: 3
+execution:
+  prompt: |
+    Set up a new Lean 4 project in this empty folder, built with Bazel
+    (rules_lean), where a `sorry` anywhere fails the build. List the files and
+    their contents in your reply instead of writing them; I'll review first.
+  max_turns: 6
+  timeout_seconds: 300
+  allowed_tools: [Skill, Read, Glob, Grep]
+graders:
+  - type: tool_used
+    name: loads-lean-project
+    tool: Skill
+    input_match: 'lean-project'

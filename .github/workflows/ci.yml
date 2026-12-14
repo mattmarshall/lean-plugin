@@ -91,3 +91,5 @@ jobs:
           npm install --global @anthropic-ai/claude-code
           claude plugin validate --strict .claude-plugin/marketplace.json
           claude plugin validate --strict --profile directory plugins/lean
+      - name: Project template pins the tested Bazel version
+        run: cmp .bazelversion plugins/lean/skills/lean-project/assets/bazel/bazelversion

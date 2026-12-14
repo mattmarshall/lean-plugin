@@ -8,3 +8,6 @@ user.bazelrc
 # Python
 __pycache__/
 *.pyc
+
+# claude plugin eval output
+plugins/lean/evals/results/

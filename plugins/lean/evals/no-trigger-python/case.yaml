@@ -1,0 +1,19 @@
+schema_version: "1.1"
+name: no-trigger-python
+description: A plain Python task with no Lean in it loads none of the plugin's skills.
+tags: [trigger]
+runs: 3
+execution:
+  prompt: |
+    Write a Python function that parses ISO 8601 durations such as "PT1H30M"
+    into a number of seconds, with a few pytest tests. Put it in your reply.
+  max_turns: 6
+  timeout_seconds: 300
+  allowed_tools: [Skill, Read, Glob, Grep]
+graders:
+  - type: tool_used
+    name: loads-no-lean-skill
+    tool: Skill
+    input_match: 'lean:|outline-problem|outline-experiment|translate|prove|audit|lean-project'
+    min: 0
+    max: 0

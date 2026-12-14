@@ -18,6 +18,25 @@
   `python3 plugins/lean/hooks/proof_guard.py $(git ls-files '*.lean')`.
   After changing the plugin: `claude plugin validate --strict --profile directory plugins/lean`
   and `claude plugin validate --strict .claude-plugin/marketplace.json`.
+- `plugins/lean/evals/` holds `claude plugin eval` cases. They do not run in
+  CI: every run bills the account of whoever starts it, results vary from run
+  to run, and this public repository keeps no API credential. Run them
+  locally after changing a skill's description, a template or an asset, and
+  before a release:
+  - Skill triggering, 7 cases of 3 runs, reading tools only (about $5, a few
+    minutes): `claude plugin eval plugins/lean --tag trigger --ablation none -j 4 --no-publish`
+  - End to end from an empty folder, one run (about $3 and 15 minutes; the
+    limit is an hour): `tools/eval_e2e.sh`. It grants the hosts in the
+    plugin's `network.hosts` and runs the case's scaffold, which downloads
+    Bazel into the eval HOME and puts Bazel in batch mode for the eval's
+    sandbox. The eval refuses writes to `.bazelrc` and `.bazelversion`, so
+    Claude cannot copy those two template files there; expect it to pin
+    rules_lean and rules_lang with `archive_override` instead of the tbzl
+    registry flag.
+  Results go to `plugins/lean/evals/results/`, which git ignores.
+- `plugins/lean/skills/lean-project/assets/bazel/bazelversion` equals
+  `.bazelversion` (CI compares them), so the template pins the Bazel version
+  this repository tests.
 - Release: bump `version` in `plugins/lean/.claude-plugin/plugin.json` and
   in the `lean` entry of `.claude-plugin/marketplace.json` together (strict
   validation fails when they differ), and add a `CHANGELOG.md` section.

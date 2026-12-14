@@ -1,0 +1,28 @@
+schema_version: "1.1"
+name: trigger-translate
+description: A request to port a Lean definition to TypeScript, checked against Lean, loads translate.
+tags: [trigger]
+runs: 3
+execution:
+  prompt: |
+    We settled on this Lean 4 model:
+
+    ```lean
+    namespace Clamp
+    def clamp (lo hi x : Int) : Int := max lo (min hi x)
+    theorem clamp_le (lo hi x : Int) (h : lo ≤ hi) : clamp lo hi x ≤ hi := by
+      unfold clamp; omega
+    end Clamp
+    ```
+
+    Port `clamp` to TypeScript, and keep the port checked against the Lean
+    definition so the two can't drift apart. Show me the plan and the
+    TypeScript in your reply.
+  max_turns: 6
+  timeout_seconds: 300
+  allowed_tools: [Skill, Read, Glob, Grep]
+graders:
+  - type: tool_used
+    name: loads-translate
+    tool: Skill
+    input_match: 'translate'

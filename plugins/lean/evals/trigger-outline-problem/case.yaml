@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: trigger-outline-problem
+description: A request to pin down a business rule in Lean before coding loads outline-problem.
+tags: [trigger]
+runs: 3
+execution:
+  prompt: |
+    Before anyone writes code for our coupon rules, I want them pinned down in
+    Lean 4. The rule: an order takes at most one percentage coupon and at most
+    one fixed-amount coupon; the percentage applies first; the total never goes
+    below zero. Outline it: the model, the properties as theorems, and a couple
+    of worked examples. Put it in your reply; I'll make the files later.
+  max_turns: 6
+  timeout_seconds: 300
+  allowed_tools: [Skill, Read, Glob, Grep]
+graders:
+  - type: tool_used
+    name: loads-outline-problem
+    tool: Skill
+    input_match: 'outline-problem'
