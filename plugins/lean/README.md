@@ -52,8 +52,7 @@ port is *sampled* against Lean's vectors, and anything else is *stated*.
 
 - `skills/translate/assets/`: the Lean `Conformance` library (vector output,
   SplitMix64), the Python and TypeScript harnesses and Lean-compatibility
-  helpers, the vector format as a `.proto`, and `LirPython.lean`, a
-  rules_lang renderer that emits Python.
+  helpers, and the vector format as a `.proto`.
 - `skills/outline-problem/examples/token-bucket/`: a rate limiter outline with
   four proven properties and a rules_lang contract.
 - `skills/outline-experiment/examples/balls-into-bins/`: a preregistered

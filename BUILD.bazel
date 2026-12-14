@@ -32,7 +32,6 @@ COPIES = {
         TB + "lean:Conformance/Vector.lean",
         BIB + "lean:Conformance/Vector.lean",
     ],
-    TRANSLATE + "lean/LirPython.lean": ["//tools/lir_python:LirPython.lean"],
     TRANSLATE + "python/conformance.py": [
         TB + "python:conformance.py",
         BIB + "python:conformance.py",

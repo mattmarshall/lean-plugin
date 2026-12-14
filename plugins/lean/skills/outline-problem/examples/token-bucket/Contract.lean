@@ -6,11 +6,10 @@ import Lean.Data.Json
 # The token bucket's cross-language contract
 
 The names and record shapes the Python and TypeScript ports share, emitted by
-rules_lang's `aion_emit`: TypeScript through the built-in toolchain, Python
-through the plugin's `LirPython` renderer (`//tools/lir_python`). Field names
-are the JSON keys Lean's derived `ToJson` writes, and the decision strings are
-computed from that same `ToJson`, so the ports read the vectors without a
-renaming table.
+rules_lang's `aion_emit` through its built-in TypeScript and Python toolchains.
+Field names are the JSON keys Lean's derived `ToJson` writes, and the decision
+strings are computed from that same `ToJson`, so the ports read the vectors
+without a renaming table.
 
 Behavior is not here. Lir has no arithmetic, so `refill`, `step` and `run` are
 translated by hand and checked by the vectors.

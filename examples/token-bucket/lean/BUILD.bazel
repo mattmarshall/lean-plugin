@@ -57,8 +57,8 @@ lean_regen_test(
 )
 
 # The shared contract (names, record shapes, decision strings), stated once in
-# Lean and emitted through rules_lang: TypeScript with the built-in toolchain,
-# Python with the plugin's renderer.
+# Lean and emitted through rules_lang's built-in TypeScript and Python
+# toolchains.
 aion_spec(
     name = "contract_spec",
     srcs = ["TokenBucket/Contract.lean"],
@@ -78,7 +78,7 @@ aion_emit(
     name = "contract_py",
     out = "contract.py",
     spec = ":contract_spec",
-    target = "//tools/lir_python:python_aion_emit_toolchain",
+    target = "python",
     deps = [":token_bucket"],
 )
 

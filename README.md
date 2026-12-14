@@ -24,8 +24,8 @@ two without pretending a port inherits Lean's proofs:
 - Each port must reproduce every vector, and a **mutation test** proves the
   vectors can catch realistic bugs.
 - Names, constants and record shapes are written once in Lean and emitted with
-  [rules_lang](https://registry.tbzl.dev/) (`aion_emit`), including a Python
-  renderer this plugin provides.
+  [rules_lang](https://registry.tbzl.dev/) (`aion_emit`) as TypeScript and
+  Python.
 - Experiments are **preregistered** in Lean (design, hypothesis, decision
   rule); runners read the design Lean printed and check themselves against
   Lean before running at full scale.
@@ -39,7 +39,6 @@ two without pretending a port inherits Lean's proofs:
 | `plugins/lean/` | The plugin: skills, agent, hook, language server config |
 | `examples/token-bucket/` | A rate limiter: Lean model with four proven properties, a rules_lang contract, Python and TypeScript ports |
 | `examples/balls-into-bins/` | An experiment: does choosing the less loaded of two bins lower the maximum load? Lean preregistration and design, runners in both languages, recorded results |
-| `tools/lir_python/` | Builds and tests the plugin's rules_lang Python renderer |
 | `tools/lake/`, `tools/node/` | Lean toolchain workspace and Node wrappers for Bazel |
 | `tools/icon/icon.svg` | Source of the plugin icon |
 

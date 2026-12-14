@@ -1,9 +1,10 @@
 # Contracts with rules_lang
 
-rules_lang (`bazel_dep(name = "rules_lang", version = "0.5.2")`, from the
+rules_lang (`bazel_dep(name = "rules_lang", version = "0.6.0")`, from the
 registry at `https://registry.tbzl.dev/`) projects a Lean value of type
 `Polyglot.Core.Lir.Module` into source code. The module is compiled against a
-prebuilt "atlas" of Lean libraries, so no rules_lang sources are built.
+prebuilt "atlas" of Lean libraries. The only rules_lang source a build
+compiles is its small Python renderer, and only when a target uses it.
 
 ## What Lir can say
 
@@ -92,7 +93,7 @@ aion_emit(
     name = "contract_py",
     out = "contract.py",
     spec = ":contract_spec",
-    target = "//tools/lir_python:python_aion_emit_toolchain",
+    target = "python",                     # built in since rules_lang 0.6.0
     deps = [":token_bucket"],
 )
 
@@ -104,37 +105,12 @@ diff_test(
 )
 ```
 
-The Python toolchain uses the plugin's renderer,
-`${CLAUDE_SKILL_DIR}/assets/lean/LirPython.lean`. Copy it to
-`tools/lir_python/LirPython.lean` and add:
-
-```python
-load("@rules_lang//polyglot:aion.bzl", "aion_emit_toolchain")
-load("@rules_lean//lean:lean.bzl", "lean_library")
-
-lean_library(
-    name = "lir_python",
-    srcs = ["LirPython.lean"],
-    deps = ["@rules_lang//lean:atlas"],
-)
-
-aion_emit_toolchain(
-    name = "python_aion_emit_toolchain",
-    atlas = ":lir_python",
-    checked_render_fn = "LirPython.renderChecked",
-    import_module = "LirPython",
-    language = "python",
-    render_fn = "LirPython.render",
-    visibility = ["//visibility:public"],
-)
-```
-
-With `checked_render_fn`, anything the renderer cannot express faithfully
+Both targets render checked: anything a renderer cannot express faithfully
 fails the build with a typed error instead of producing a comment.
 
 ## How each target renders
 
-| Lir | TypeScript (built-in) | Python (`LirPython`) |
+| Lir | TypeScript | Python |
 |---|---|---|
 | `.valDecl "A" true none (.str "x")` | `export const A = 'x';` | `A = "x"` |
 | `.valDecl "a" false (some (.prim .int)) (.int 1)` | `const a: number = 1;` | `_a: int = 1` |
@@ -156,9 +132,13 @@ fails the build with a typed error instead of producing a comment.
 - Avoid `.enumDecl` for code that runs under Node's type stripping: TypeScript
   `enum` is not erasable. Emit string constants and build the union type in
   the port (`typeof ALLOW | typeof DENY`).
-- rules_lang 0.5.2's TypeScript renderer writes a newline inside a string
-  literal verbatim, which is invalid TypeScript. Keep contract strings on one
-  line, or check the output; `LirPython` escapes them.
+- Through rules_lang 0.6.0, the TypeScript renderer writes a newline inside a
+  string literal verbatim, which is invalid TypeScript. Keep contract strings
+  on one line, or check the output; the Python renderer escapes them.
+- The Python renderer rejects what Python would not keep as written:
+  duplicate or shadowing names, a type alias that names a later declaration,
+  optional lambda parameters, `__x` fields, and `_x` or `mro` enum members.
+  An unexported name is spelled `_name`, and so is every reference to it.
 - The atlas exists for macOS arm64 and Linux x86_64 only, and was built with
   Lean `v4.30.0-rc2`. The whole build must use that Lean version, because
   `.olean` files load only in the version that wrote them.
