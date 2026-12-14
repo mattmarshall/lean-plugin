@@ -1,0 +1,99 @@
+schema_version: "1.1"
+name: e2e-pagination
+description: >-
+  From an empty folder: outline a new problem in Lean, emit conformance vectors
+  from Lean, port the model to Python and TypeScript, and pass the conformance
+  and mutation tests under Bazel with the lean-project template and rules_lang
+  0.7.0. Needs --scaffold and network grants; see AGENTS.md.
+tags: [e2e]
+runs: 1
+context:
+  scaffold_script: scaffold.sh
+execution:
+  prompt: |
+    This folder is empty. We need one pagination rule implemented in both
+    Python and TypeScript, and I want both ports checked against a Lean model
+    so they can't drift apart.
+
+    The rule: given `total` items, a `pageSize` and a 1-based `page`, return
+    the half-open range `[start, stop)` of the item indices on that page, and
+    the number of pages. A page past the last one gets an empty range at
+    `total`. A `pageSize` of 0 means there are no pages, and every page gets an
+    empty range at 0. Page 0 counts as page 1.
+
+    Outline it in Lean 4, have Lean emit the conformance vectors, port it to
+    Python and TypeScript, and set the project up with Bazel and rules_lang
+    0.7.0 so that `bazel test //...` runs the conformance tests and the
+    mutation tests for both ports. I won't be around to answer questions, so
+    make reasonable calls and note them. Keep going until `bazel test //...`
+    passes, and finish with its final summary line.
+  max_turns: 200
+  timeout_seconds: 3600
+  allowed_tools:
+    - Skill
+    - Read
+    - Write
+    - Edit
+    - Glob
+    - Grep
+    - Bash
+    - WebFetch
+    - TodoWrite
+graders:
+  - type: tool_used
+    name: loads-outline-problem
+    tool: Skill
+    input_match: 'outline-problem'
+  - type: tool_used
+    name: loads-translate
+    tool: Skill
+    input_match: 'translate'
+  # Claude may load lean-project with the Skill tool or read its SKILL.md
+  # directly once another skill has shown where the plugin lives.
+  - type: regex
+    name: uses-lean-project
+    target: trace
+    pattern: '"skill":\s*"lean:lean-project"|lean-project/SKILL\.md'
+  - type: file_exists
+    name: has-bazel-module
+    path: MODULE.bazel
+  - type: regex
+    name: pins-rules-lang-0.7.0
+    target:
+      source: file
+      path: MODULE.bazel
+    pattern: 'name\s*=\s*"rules_lang",\s*version\s*=\s*"0\.7\.0"'
+  - type: file_exists
+    name: has-lean-model
+    path: '**/*.lean'
+  - type: file_exists
+    name: has-vectors
+    path: '**/*.jsonl'
+  - type: file_exists
+    name: has-mutations
+    path: '**/mutations.json'
+  - type: file_exists
+    name: has-python-port
+    path: '**/*.py'
+  - type: file_exists
+    name: has-typescript-port
+    path: '**/*.ts'
+  - type: tool_used
+    name: runs-bazel-test
+    tool: Bash
+    input_match: 'bazel test'
+  - type: regex
+    name: reports-all-tests-pass
+    target: last_message
+    pattern: 'out of (\d+) tests?: \1 tests? pass'
+  - type: llm
+    name: conformance-and-mutation-pass
+    focus: trace
+    criteria: >-
+      Pass only if the last `bazel test //...` in the trace succeeded with every
+      test passing, and the tests it ran include a conformance test for the
+      Python port, a conformance test for the TypeScript port, and a mutation
+      test for each port, all reading vectors that a Lean program emitted. Fail
+      if the last run had failures, if a port has no conformance or mutation
+      test, or if the vectors were written by hand or by Python or TypeScript
+      instead of Lean.

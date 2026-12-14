@@ -22,10 +22,16 @@
   "network": {
     "hosts": [
       "bcr.bazel.build",
+      "codeload.github.com",
       "elan.lean-lang.org",
       "github.com",
+      "mirror.bazel.build",
+      "nodejs.org",
+      "objects.githubusercontent.com",
       "registry.tbzl.dev",
+      "release-assets.githubusercontent.com",
       "release.lean-lang.org",
+      "releases.bazel.build",
       "reservoir.lean-lang.org"
     ]
   }

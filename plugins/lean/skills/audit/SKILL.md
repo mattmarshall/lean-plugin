@@ -1,6 +1,6 @@
 ---
 name: audit
-description: Audit how much a Lean 4 codebase, or a project that claims Lean-backed guarantees, actually proves - proof escapes (sorry, admit, native_decide, axioms, unsafe), build gates that cannot fail, stale or untested generated code, and ports that are not checked against Lean. Use before trusting, publishing or reviewing "proven" or "verified" claims, or when taking over a Lean repository.
+description: Audit how much a Lean 4 codebase, or a project that claims Lean-backed guarantees, actually proves - proof escapes (sorry, admit, native_decide, axioms, unsafe), build gates that cannot fail, stale or untested generated code, and ports that are not checked against Lean. Use before trusting, publishing or reviewing "proven" or "verified" claims, including when someone pastes the Lean or CI configuration behind such a claim and asks whether it holds, or when taking over a Lean repository.
 argument-hint: "[repository or package path]"
 ---
 

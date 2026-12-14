@@ -28,7 +28,7 @@ Lake.
 | `/lean:lean-project` | Sets up or repairs a Bazel (rules_lean) or Lake project. |
 | `lean-prover` agent | Proves one theorem at a time with the compiler in the loop; the `prove` skill delegates hard theorems to it. |
 | Proof guard hook | After each edit to a `.lean` file, flags `sorry`, `admit`, `native_decide`, `axiom`, `unsafe`, `@[implemented_by]` and `@[extern]`. It never blocks. Also runs as a CLI: `python3 hooks/proof_guard.py <files>`. |
-| Lean language server | Starts `lake serve` for `.lean` files, so Claude sees diagnostics and goals. Needs a `lakefile.lean` at the project root. |
+| Lean language server | Starts `lake serve` for `.lean` files, so Claude sees diagnostics and goals. Needs a `lakefile.lean` and a `lean-toolchain` at the project root; the `lean-project` skill has a lakefile for Bazel-only projects. |
 
 ## How the pieces fit
 
