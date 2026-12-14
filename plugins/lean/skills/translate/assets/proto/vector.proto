@@ -1,0 +1,30 @@
+// The record a conformance vector file holds: one message per line, in its
+// proto3 JSON form (JSON Lines). Lean writes it (Conformance/Vector.lean);
+// conformance.py and conformance.ts read it.
+//
+// Integers are exact. Lean's Nat and Int are unbounded, and the vectors print
+// them as plain JSON numbers of any size. google.protobuf.Value carries numbers
+// as doubles, so a generic protobuf JSON parser rounds integers beyond 2^53.
+// Read `args` and `expected` with a JSON parser that keeps integers exact, as
+// the reference readers do (Python's json module; a BigInt reviver in
+// TypeScript).
+//
+// Floats are encoded as {"f64": "<IEEE-754 bits as a decimal string>"} and
+// compared bit for bit, because Lean's Float printing is lossy.
+syntax = "proto3";
+
+package lean.conformance.v1;
+
+import "google/protobuf/struct.proto";
+
+message Vector {
+  // Unique within the file: "<fn>/<index>".
+  string name = 1;
+  // The Lean function under test; selects the port's adapter.
+  string fn = 2;
+  // Arguments in the Lean function's parameter order, as Lean's ToJson
+  // writes them.
+  repeated google.protobuf.Value args = 3;
+  // Lean's result for those arguments.
+  google.protobuf.Value expected = 4;
+}

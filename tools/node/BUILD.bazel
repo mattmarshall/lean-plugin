@@ -1,0 +1,4 @@
+exports_files([
+    "node_run.sh",
+    "node_test.sh",
+])

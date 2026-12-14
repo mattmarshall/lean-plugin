@@ -1,0 +1,61 @@
+load("@rules_lean//lean:lean.bzl", "lean_axiom_test", "lean_library", "lean_regen_test")
+
+package(default_visibility = ["//examples/balls-into-bins:__subpackages__"])
+
+# //:assets_in_sync_test compares these with the copies the plugin ships.
+exports_files(glob(["**/*.lean"]))
+
+# Shared conformance helpers, copied unchanged from the plugin's translate skill
+# (//:assets_in_sync_test checks the copy).
+lean_library(
+    name = "conformance",
+    srcs = glob(["Conformance/*.lean"]),
+)
+
+# The procedure, the preregistered design and the facts the runners rely on.
+lean_library(
+    name = "balls_into_bins",
+    srcs = glob(
+        ["BallsIntoBins/*.lean"],
+        exclude = [
+            "BallsIntoBins/Design.lean",
+            "BallsIntoBins/Vectors.lean",
+        ],
+    ),
+    deps = [":conformance"],
+)
+
+lean_axiom_test(
+    name = "axioms_test",
+    imports = ["BallsIntoBins.Experiment"],
+    theorems = [
+        "BallsIntoBins.sample_lt",
+        "BallsIntoBins.throwBall_size",
+        "BallsIntoBins.throwMany_size",
+        "BallsIntoBins.trial_size",
+    ],
+    deps = [":balls_into_bins"],
+)
+
+# Small trials, computed by Lean, that every port must reproduce exactly.
+lean_regen_test(
+    name = "vectors",
+    srcs = ["BallsIntoBins/Vectors.lean"],
+    entry = "BallsIntoBins/Vectors.lean",
+    expected = "//examples/balls-into-bins/vectors:balls_into_bins.jsonl",
+    out = "balls_into_bins.jsonl",
+    deps = [
+        ":balls_into_bins",
+        ":conformance",
+    ],
+)
+
+# The design the runners read; stated once, in BallsIntoBins/Experiment.lean.
+lean_regen_test(
+    name = "design",
+    srcs = ["BallsIntoBins/Design.lean"],
+    entry = "BallsIntoBins/Design.lean",
+    expected = "//examples/balls-into-bins/vectors:design.json",
+    out = "design.json",
+    deps = [":balls_into_bins"],
+)

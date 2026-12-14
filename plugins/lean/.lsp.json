@@ -1,0 +1,10 @@
+{
+  "lean": {
+    "command": "lake",
+    "args": ["serve"],
+    "extensionToLanguage": {
+      ".lean": "lean4"
+    },
+    "startupTimeout": 120000
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "lean-plugin",
+  "description": "Lean 4 for Claude Code: outline problems and experiments in Lean, prove what matters, and translate the result into checked Python and TypeScript.",
+  "owner": {
+    "name": "Matt Marshall"
+  },
+  "plugins": [
+    {
+      "name": "lean",
+      "source": "./plugins/lean",
+      "description": "Outline problems and experiments in Lean 4, prove their properties, and translate them into Python and TypeScript programs that are checked against Lean. Works with Bazel (rules_lean, rules_lang) or Lake."
+    }
+  ]
+}

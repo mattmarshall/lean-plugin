@@ -1,0 +1,32 @@
+{
+  "mutations": [
+    {
+      "name": "latest-tie-wins",
+      "file": "balls_into_bins.py",
+      "find": "if _get(loads, i) < _get(loads, best):",
+      "replace": "if _get(loads, i) <= _get(loads, best):",
+      "why": "ties go to the earliest choice"
+    },
+    {
+      "name": "draws-reversed",
+      "file": "balls_into_bins.py",
+      "find": "out.append(c)",
+      "replace": "out.insert(0, c)",
+      "why": "choices are kept in draw order"
+    },
+    {
+      "name": "seed-shifted",
+      "file": "balls_into_bins.py",
+      "find": "return throw_many(n, d, m, [0] * n, SplitMix64(seed))",
+      "replace": "return throw_many(n, d, m, [0] * n, SplitMix64(seed + 1))",
+      "why": "a trial starts from exactly its seed"
+    },
+    {
+      "name": "getd-wraps",
+      "file": "balls_into_bins.py",
+      "find": "return loads[i] if 0 <= i < len(loads) else 0",
+      "replace": "return loads[i % len(loads)] if loads else 0",
+      "why": "Array.getD returns the default for an index out of range"
+    }
+  ]
+}

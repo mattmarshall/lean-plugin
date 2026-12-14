@@ -1,0 +1,47 @@
+# my_project/BUILD.bazel: one outline (Model, Spec, Examples) plus the files
+# Lean prints for other languages. Module names follow file paths from this
+# package: MyProject/Model.lean is the module MyProject.Model.
+
+load("@rules_lean//lean:lean.bzl", "lean_axiom_test", "lean_library", "lean_regen_test")
+
+# The translate skill's Conformance helpers, copied unchanged into
+# my_project/Conformance/. Delete this target and :vectors if the project does
+# not emit conformance vectors.
+lean_library(
+    name = "conformance",
+    srcs = glob(["Conformance/*.lean"]),
+)
+
+lean_library(
+    name = "my_project",
+    srcs = glob(
+        ["MyProject/*.lean"],
+        exclude = ["MyProject/Vectors.lean"],
+    ),
+    # deps = ["@lake_deps//:mathlib"],
+)
+
+# A green build checks proofs; this checks what they rest on. It fails when a
+# listed theorem depends on sorryAx, Lean.ofReduceBool (native_decide) or any
+# axiom beyond propext, Classical.choice and Quot.sound.
+lean_axiom_test(
+    name = "axioms_test",
+    imports = ["MyProject.Spec"],
+    theorems = ["MyProject.main_theorem"],
+    deps = [":my_project"],
+)
+
+# :vectors_emit is Lean's fresh output; the test fails when the committed copy
+# is stale. Regenerate:
+#   bazel build //my_project:vectors_emit && cp bazel-bin/my_project/my_project.jsonl vectors/
+lean_regen_test(
+    name = "vectors",
+    srcs = ["MyProject/Vectors.lean"],
+    entry = "MyProject/Vectors.lean",
+    expected = "//vectors:my_project.jsonl",
+    out = "my_project.jsonl",
+    deps = [
+        ":conformance",
+        ":my_project",
+    ],
+)

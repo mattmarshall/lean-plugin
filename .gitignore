@@ -1,0 +1,10 @@
+# Bazel
+/bazel-*
+user.bazelrc
+
+# Lake
+.lake/
+
+# Python
+__pycache__/
+*.pyc

@@ -1,0 +1,26 @@
+"""Lean with rules_lean. Replace my_project with the module's name."""
+
+module(name = "my_project")
+
+bazel_dep(name = "rules_lean", version = "0.7.3")
+bazel_dep(name = "bazel_skylib", version = "1.8.2")
+
+# Only for rules_lang contracts (translate skill, references/rules-lang.md).
+# Its prebuilt atlas needs Lean v4.30.0-rc2 on macOS arm64 or Linux x86_64.
+# bazel_dep(name = "rules_lang", version = "0.5.2")
+
+# The Lean toolchain and any Lake packages (Mathlib, Batteries) come from a
+# deps-only Lake workspace in tools/lake. In a module that others depend on,
+# add dev_dependency = True here and on register_toolchains below.
+lake = use_extension("@rules_lean//lean:lake.bzl", "lake")
+lake.workspace(
+    name = "lake_deps",
+    lake_manifest = "//tools/lake:lake-manifest.json",
+    lakefile = "//tools/lake:lakefile.lean",
+    lean_toolchain = "//tools/lake:lean-toolchain",
+    # With Mathlib: download only the .olean files these modules need.
+    # cache_roots = ["Mathlib.Data.Nat.Basic"],
+)
+use_repo(lake, "lake_deps")
+
+register_toolchains("@lake_deps//:lean_toolchain_def")

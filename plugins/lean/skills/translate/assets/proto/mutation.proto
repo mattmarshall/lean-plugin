@@ -1,0 +1,23 @@
+// The mutation list that mutation_test.py reads: deliberate bugs a port's
+// conformance test must catch. The file holds one MutationSet in proto3 JSON
+// form (fields left at their default may be omitted).
+syntax = "proto3";
+
+package lean.mutation.v1;
+
+message MutationSet {
+  repeated Mutation mutations = 1;
+}
+
+message Mutation {
+  // Short identifier, shown in the report.
+  string name = 1;
+  // File to change, relative to the port directory.
+  string file = 2;
+  // Exact text to replace. It must occur exactly once in the file.
+  string find = 3;
+  // Replacement text; empty deletes `find`.
+  string replace = 4;
+  // The Lean behavior this bug breaks, for the report.
+  string why = 5;
+}

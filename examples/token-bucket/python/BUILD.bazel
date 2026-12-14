@@ -1,0 +1,48 @@
+load("@rules_python//python:py_test.bzl", "py_test")
+
+# contract.py is emitted by //examples/token-bucket/lean:contract_py and
+# committed; :contract_py_sync_test there keeps the copy current. The rest are
+# exported for //:assets_in_sync_test.
+exports_files(glob(["*.py"]))
+
+SRCS = [
+    "conformance.py",
+    "contract.py",
+    "lean_compat.py",
+    "test_conformance.py",
+    "token_bucket.py",
+]
+
+# Replays the vectors Lean just emitted, not the committed copy.
+py_test(
+    name = "conformance_test",
+    srcs = SRCS,
+    data = ["//examples/token-bucket/lean:vectors_emit"],
+    env = {"CONFORMANCE_VECTORS": "$(rootpath //examples/token-bucket/lean:vectors_emit)"},
+    imports = ["."],
+    main = "test_conformance.py",
+)
+
+# Each bug in mutations.json must make the conformance test report mismatches;
+# a surviving mutation means the vectors are too weak.
+py_test(
+    name = "mutation_test",
+    srcs = ["//:plugins/lean/skills/translate/assets/mutation/mutation_test.py"],
+    args = [
+        "--mutations",
+        "$(rootpath mutations.json)",
+        "--port-dir",
+        "examples/token-bucket/python",
+        "--abs-env",
+        "CONFORMANCE_VECTORS",
+        "--",
+        "{python}",
+        "test_conformance.py",
+    ],
+    data = SRCS + [
+        "mutations.json",
+        "//examples/token-bucket/lean:vectors_emit",
+    ],
+    env = {"CONFORMANCE_VECTORS": "$(rootpath //examples/token-bucket/lean:vectors_emit)"},
+    main = "//:plugins/lean/skills/translate/assets/mutation/mutation_test.py",
+)

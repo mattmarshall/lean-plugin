@@ -1,0 +1,78 @@
+load("@rules_python//python:py_binary.bzl", "py_binary")
+load("@rules_python//python:py_test.bzl", "py_test")
+
+# Exported for //:assets_in_sync_test.
+exports_files(glob(["*.py"]))
+
+SRCS = [
+    "balls_into_bins.py",
+    "conformance.py",
+    "lean_compat.py",
+    "splitmix64.py",
+    "test_conformance.py",
+]
+
+LEAN_OUTPUTS = {
+    "CONFORMANCE_VECTORS": "$(rootpath //examples/balls-into-bins/lean:vectors_emit)",
+    "EXPERIMENT_DESIGN": "$(rootpath //examples/balls-into-bins/lean:design_emit)",
+}
+
+DATA = [
+    "//examples/balls-into-bins/lean:design_emit",
+    "//examples/balls-into-bins/lean:vectors_emit",
+]
+
+# Replays the vectors Lean just emitted, not the committed copy.
+py_test(
+    name = "conformance_test",
+    srcs = SRCS,
+    data = DATA,
+    env = LEAN_OUTPUTS,
+    imports = ["."],
+    main = "test_conformance.py",
+)
+
+# Reruns the whole preregistered experiment from Lean's design and fails if the
+# committed results/results.json no longer matches.
+py_test(
+    name = "experiment_test",
+    srcs = SRCS + ["run_experiment.py"],
+    args = [
+        "--check",
+        "$(rootpath //examples/balls-into-bins/results:results.json)",
+    ],
+    data = DATA + ["//examples/balls-into-bins/results:results.json"],
+    env = LEAN_OUTPUTS,
+    imports = ["."],
+    main = "run_experiment.py",
+)
+
+# bazel run //examples/balls-into-bins/python:run_experiment
+py_binary(
+    name = "run_experiment",
+    srcs = SRCS + ["run_experiment.py"],
+    data = DATA,
+    env = LEAN_OUTPUTS,
+    imports = ["."],
+    main = "run_experiment.py",
+)
+
+# Each bug in mutations.json must make the conformance test report mismatches.
+py_test(
+    name = "mutation_test",
+    srcs = ["//:plugins/lean/skills/translate/assets/mutation/mutation_test.py"],
+    args = [
+        "--mutations",
+        "$(rootpath mutations.json)",
+        "--port-dir",
+        "examples/balls-into-bins/python",
+        "--abs-env",
+        "CONFORMANCE_VECTORS",
+        "--",
+        "{python}",
+        "test_conformance.py",
+    ],
+    data = SRCS + DATA + ["mutations.json"],
+    env = LEAN_OUTPUTS,
+    main = "//:plugins/lean/skills/translate/assets/mutation/mutation_test.py",
+)

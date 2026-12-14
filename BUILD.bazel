@@ -1,0 +1,95 @@
+"""Checks that the plugin ships exactly the code the examples test.
+
+The plugin (plugins/lean) is plain files with no Bazel packages, so its files
+belong to this root package. Each example keeps its own copy of the shared
+assets, laid out as a user's project would be; every copy must equal the
+plugin's file byte for byte.
+"""
+
+load("@bazel_skylib//rules:diff_test.bzl", "diff_test")
+
+TRANSLATE = "plugins/lean/skills/translate/assets/"
+
+PROBLEM = "plugins/lean/skills/outline-problem/examples/token-bucket/"
+
+EXPERIMENT = "plugins/lean/skills/outline-experiment/examples/balls-into-bins/"
+
+TB = "//examples/token-bucket/"
+
+BIB = "//examples/balls-into-bins/"
+
+# Plugin file -> the tested copies that must equal it.
+COPIES = {
+    TRANSLATE + "lean/Conformance.lean": [
+        TB + "lean:Conformance.lean",
+        BIB + "lean:Conformance.lean",
+    ],
+    TRANSLATE + "lean/Conformance/SplitMix64.lean": [
+        TB + "lean:Conformance/SplitMix64.lean",
+        BIB + "lean:Conformance/SplitMix64.lean",
+    ],
+    TRANSLATE + "lean/Conformance/Vector.lean": [
+        TB + "lean:Conformance/Vector.lean",
+        BIB + "lean:Conformance/Vector.lean",
+    ],
+    TRANSLATE + "lean/LirPython.lean": ["//tools/lir_python:LirPython.lean"],
+    TRANSLATE + "python/conformance.py": [
+        TB + "python:conformance.py",
+        BIB + "python:conformance.py",
+    ],
+    TRANSLATE + "python/lean_compat.py": [
+        TB + "python:lean_compat.py",
+        BIB + "python:lean_compat.py",
+    ],
+    TRANSLATE + "python/splitmix64.py": [BIB + "python:splitmix64.py"],
+    TRANSLATE + "typescript/conformance.ts": [
+        TB + "typescript:conformance.ts",
+        BIB + "typescript:conformance.ts",
+    ],
+    TRANSLATE + "typescript/leanCompat.ts": [
+        TB + "typescript:leanCompat.ts",
+        BIB + "typescript:leanCompat.ts",
+    ],
+    TRANSLATE + "typescript/splitmix64.ts": [BIB + "typescript:splitmix64.ts"],
+    PROBLEM + "Contract.lean": [TB + "lean:TokenBucket/Contract.lean"],
+    PROBLEM + "Examples.lean": [TB + "lean:TokenBucket/Examples.lean"],
+    PROBLEM + "Model.lean": [TB + "lean:TokenBucket/Model.lean"],
+    PROBLEM + "Spec.lean": [TB + "lean:TokenBucket/Spec.lean"],
+    EXPERIMENT + "lean/Design.lean": [BIB + "lean:BallsIntoBins/Design.lean"],
+    EXPERIMENT + "lean/Examples.lean": [BIB + "lean:BallsIntoBins/Examples.lean"],
+    EXPERIMENT + "lean/Experiment.lean": [BIB + "lean:BallsIntoBins/Experiment.lean"],
+    EXPERIMENT + "lean/Model.lean": [BIB + "lean:BallsIntoBins/Model.lean"],
+    EXPERIMENT + "lean/Vectors.lean": [BIB + "lean:BallsIntoBins/Vectors.lean"],
+    EXPERIMENT + "python/balls_into_bins.py": [BIB + "python:balls_into_bins.py"],
+    EXPERIMENT + "python/run_experiment.py": [BIB + "python:run_experiment.py"],
+    EXPERIMENT + "python/test_conformance.py": [BIB + "python:test_conformance.py"],
+    EXPERIMENT + "typescript/adapters.ts": [BIB + "typescript:adapters.ts"],
+    EXPERIMENT + "typescript/ballsIntoBins.ts": [BIB + "typescript:ballsIntoBins.ts"],
+    EXPERIMENT + "typescript/conformance.test.ts": [BIB + "typescript:conformance.test.ts"],
+    EXPERIMENT + "typescript/runExperiment.ts": [BIB + "typescript:runExperiment.ts"],
+}
+
+# One test per copy, named after it: in_sync/examples/token-bucket/lean/Conformance.lean
+PAIRS = [
+    ("in_sync/" + copy[2:].replace(":", "/"), asset, copy)
+    for asset, copies in COPIES.items()
+    for copy in copies
+]
+
+[
+    diff_test(
+        name = name,
+        failure_message = "%s differs from the plugin's %s. Change both, or copy one over the other." % (copy, asset),
+        file1 = asset,
+        file2 = copy,
+    )
+    for name, asset, copy in PAIRS
+]
+
+test_suite(
+    name = "assets_in_sync_test",
+    tests = [":" + name for name, _, _ in PAIRS],
+)
+
+# The mutation tests run the tester straight from the plugin's assets.
+exports_files([TRANSLATE + "mutation/mutation_test.py"])

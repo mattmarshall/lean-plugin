@@ -1,0 +1,11 @@
+# Save as .bazelrc at the repository root.
+common --enable_bzlmod
+
+# rules_lean and rules_lang are published to registry.tbzl.dev, not the Bazel
+# Central Registry. --registry flags accumulate and are consulted in order.
+common --registry=https://registry.tbzl.dev/
+common --registry=https://bcr.bazel.build/
+
+test --test_output=errors
+
+try-import %workspace%/user.bazelrc

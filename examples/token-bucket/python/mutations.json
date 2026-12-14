@@ -1,0 +1,32 @@
+{
+  "mutations": [
+    {
+      "name": "elapsed-not-truncated",
+      "file": "token_bucket.py",
+      "find": "elapsed = nat_sub(now, s.lastTick)",
+      "replace": "elapsed = now - s.lastTick",
+      "why": "Nat subtraction truncates at zero when the clock moves backwards"
+    },
+    {
+      "name": "strict-fit",
+      "file": "token_bucket.py",
+      "find": "if cost <= s2.tokens:",
+      "replace": "if cost < s2.tokens:",
+      "why": "a request that exactly empties the bucket is allowed"
+    },
+    {
+      "name": "clock-rewinds",
+      "file": "token_bucket.py",
+      "find": "lastTick=max(s.lastTick, now),",
+      "replace": "lastTick=now,",
+      "why": "the last tick never moves backwards"
+    },
+    {
+      "name": "no-capacity-cap",
+      "file": "token_bucket.py",
+      "find": "tokens=min(cfg.capacity, s.tokens + cfg.refillPerTick * elapsed),",
+      "replace": "tokens=s.tokens + cfg.refillPerTick * elapsed,",
+      "why": "refill is capped at capacity"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "mutations": [
+    {
+      "name": "latest-tie-wins",
+      "file": "ballsIntoBins.ts",
+      "find": "if (getD(loads, i) < getD(loads, best)) best = i;",
+      "replace": "if (getD(loads, i) <= getD(loads, best)) best = i;",
+      "why": "ties go to the earliest choice"
+    },
+    {
+      "name": "draws-reversed",
+      "file": "ballsIntoBins.ts",
+      "find": "out.push(Number(c));",
+      "replace": "out.unshift(Number(c));",
+      "why": "choices are kept in draw order"
+    },
+    {
+      "name": "generator-not-advanced",
+      "file": "ballsIntoBins.ts",
+      "find": "    g = next;\n    const i = leastLoaded(out, choices);",
+      "replace": "    const i = leastLoaded(out, choices);",
+      "why": "each ball draws from the generator state the previous ball left"
+    },
+    {
+      "name": "getd-wraps",
+      "file": "ballsIntoBins.ts",
+      "find": "(i < loads.length ? loads[i] : 0)",
+      "replace": "(loads.length > 0 ? loads[i % loads.length] : 0)",
+      "why": "Array.getD returns the default for an index out of range"
+    }
+  ]
+}

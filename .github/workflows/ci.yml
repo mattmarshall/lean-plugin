@@ -1,0 +1,74 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  bazel:
+    # Proofs, axiom audits, emitted vectors and contracts, ports, mutation
+    # tests, and the plugin-asset sync tests. Linux x86_64 is one of the two
+    # platforms rules_lang's prebuilt atlas supports.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test
+        run: bazel test //...  # Bazelisk on the runner reads .bazelversion
+
+  lake:
+    # The path for readers without Bazel: Lake builds the same sources, the
+    # emitted files match the committed copies, and the ports run on the
+    # oldest and newest supported Python and Node.
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python: "3.9"
+            node: "22"
+          - python: "3.13"
+            node: "24"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Install elan
+        run: |
+          curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Token bucket
+        working-directory: examples/token-bucket
+        run: |
+          (cd lean && lake build && lake exe vectors | cmp - ../vectors/token_bucket.jsonl)
+          (cd python && python3 test_conformance.py)
+          (cd typescript && node --test conformance.test.ts)
+      - name: Balls into bins
+        working-directory: examples/balls-into-bins
+        run: |
+          (cd lean && lake build && lake exe vectors | cmp - ../vectors/balls_into_bins.jsonl \
+            && lake exe design | cmp - ../vectors/design.json)
+          (cd python && python3 test_conformance.py && python3 run_experiment.py --check ../results/results.json)
+          (cd typescript && node --test conformance.test.ts && node runExperiment.ts --check ../results/results.json)
+      - name: Proof guard
+        run: python3 plugins/lean/hooks/proof_guard.py $(git ls-files '*.lean')
+
+  plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Validate
+        run: |
+          npm install --global @anthropic-ai/claude-code
+          claude plugin validate --strict .claude-plugin/marketplace.json
+          claude plugin validate --strict --profile directory plugins/lean

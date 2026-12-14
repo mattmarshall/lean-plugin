@@ -1,0 +1,77 @@
+load("@rules_python//python:py_test.bzl", "py_test")
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
+
+# Exported for //:assets_in_sync_test.
+exports_files(glob(["*.ts"]))
+
+SRCS = [
+    "adapters.ts",
+    "ballsIntoBins.ts",
+    "conformance.ts",
+    "leanCompat.ts",
+    "splitmix64.ts",
+]
+
+LEAN_OUTPUTS = {
+    "CONFORMANCE_VECTORS": "$(rootpath //examples/balls-into-bins/lean:vectors_emit)",
+    "EXPERIMENT_DESIGN": "$(rootpath //examples/balls-into-bins/lean:design_emit)",
+}
+
+DATA = SRCS + [
+    "//examples/balls-into-bins/lean:design_emit",
+    "//examples/balls-into-bins/lean:vectors_emit",
+    "@nodejs//:node_bin",
+]
+
+# Replays the vectors Lean just emitted, with the hermetic Node 24 toolchain.
+sh_test(
+    name = "conformance_test",
+    srcs = ["//tools/node:node_test.sh"],
+    args = [
+        "$(rootpath @nodejs//:node_bin)",
+        "$(rootpath conformance.test.ts)",
+    ],
+    data = DATA + ["conformance.test.ts"],
+    env = LEAN_OUTPUTS,
+)
+
+# Reruns the experiment in TypeScript and compares with the committed Python result.
+sh_test(
+    name = "experiment_test",
+    srcs = ["//tools/node:node_run.sh"],
+    args = [
+        "$(rootpath @nodejs//:node_bin)",
+        "$(rootpath runExperiment.ts)",
+        "--check",
+        "$(rootpath //examples/balls-into-bins/results:results.json)",
+    ],
+    data = DATA + [
+        "runExperiment.ts",
+        "//examples/balls-into-bins/results:results.json",
+    ],
+    env = LEAN_OUTPUTS,
+)
+
+# Each bug in mutations.json must make the conformance test report mismatches.
+py_test(
+    name = "mutation_test",
+    srcs = ["//:plugins/lean/skills/translate/assets/mutation/mutation_test.py"],
+    args = [
+        "--mutations",
+        "$(rootpath mutations.json)",
+        "--port-dir",
+        "examples/balls-into-bins/typescript",
+        "--abs-env",
+        "CONFORMANCE_VECTORS",
+        "--",
+        "{abs:$(rootpath @nodejs//:node_bin)}",
+        "--test",
+        "conformance.test.ts",
+    ],
+    data = DATA + [
+        "conformance.test.ts",
+        "mutations.json",
+    ],
+    env = LEAN_OUTPUTS,
+    main = "//:plugins/lean/skills/translate/assets/mutation/mutation_test.py",
+)

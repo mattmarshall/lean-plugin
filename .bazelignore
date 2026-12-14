@@ -1,0 +1,7 @@
+# Lake build trees under the examples hold thousands of .lean/.olean files;
+# a glob that reaches them sweeps in everything Lake fetched.
+examples/token-bucket/lean/.lake
+examples/balls-into-bins/lean/.lake
+
+# Project templates the lean-project skill copies into other repositories.
+plugins/lean/skills/lean-project/assets

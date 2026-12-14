@@ -1,0 +1,55 @@
+load("@rules_python//python:py_test.bzl", "py_test")
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
+
+# contract.ts is emitted by //examples/token-bucket/lean:contract_ts and
+# committed; :contract_ts_sync_test there keeps the copy current. The rest are
+# exported for //:assets_in_sync_test.
+exports_files(glob(["*.ts"]))
+
+SRCS = [
+    "conformance.test.ts",
+    "conformance.ts",
+    "contract.ts",
+    "leanCompat.ts",
+    "tokenBucket.ts",
+]
+
+# Replays the vectors Lean just emitted, with the hermetic Node 24 toolchain.
+sh_test(
+    name = "conformance_test",
+    srcs = ["//tools/node:node_test.sh"],
+    args = [
+        "$(rootpath @nodejs//:node_bin)",
+        "$(rootpath conformance.test.ts)",
+    ],
+    data = SRCS + [
+        "//examples/token-bucket/lean:vectors_emit",
+        "@nodejs//:node_bin",
+    ],
+    env = {"CONFORMANCE_VECTORS": "$(rootpath //examples/token-bucket/lean:vectors_emit)"},
+)
+
+# Each bug in mutations.json must make the conformance test report mismatches.
+py_test(
+    name = "mutation_test",
+    srcs = ["//:plugins/lean/skills/translate/assets/mutation/mutation_test.py"],
+    args = [
+        "--mutations",
+        "$(rootpath mutations.json)",
+        "--port-dir",
+        "examples/token-bucket/typescript",
+        "--abs-env",
+        "CONFORMANCE_VECTORS",
+        "--",
+        "{abs:$(rootpath @nodejs//:node_bin)}",
+        "--test",
+        "conformance.test.ts",
+    ],
+    data = SRCS + [
+        "mutations.json",
+        "//examples/token-bucket/lean:vectors_emit",
+        "@nodejs//:node_bin",
+    ],
+    env = {"CONFORMANCE_VECTORS": "$(rootpath //examples/token-bucket/lean:vectors_emit)"},
+    main = "//:plugins/lean/skills/translate/assets/mutation/mutation_test.py",
+)
