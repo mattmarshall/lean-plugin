@@ -8,6 +8,7 @@
     {
       "name": "lean",
       "source": "./plugins/lean",
+      "version": "0.2.0",
       "description": "Outline problems and experiments in Lean 4, prove their properties, and translate them into Python and TypeScript programs that are checked against Lean. Works with Bazel (rules_lean, rules_lang) or Lake."
     }
   ]

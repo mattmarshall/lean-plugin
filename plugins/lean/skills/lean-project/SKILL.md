@@ -88,7 +88,7 @@ can keep a small lakefile for the editor, as in the Lake template.
 
 | Symptom | Cause and fix |
 |---|---|
-| `failed to read file … .olean, invalid header` or unknown module from a prebuilt library | `.olean` files load only in the Lean version and platform that wrote them. Pin one version in `lean-toolchain` and match every prebuilt input to it. rules_lang 0.6.0's atlas needs `v4.30.0-rc2`. |
+| `failed to read file … .olean, invalid header` or unknown module from a prebuilt library | `.olean` files load only in the Lean version and platform that wrote them. Pin one version in `lean-toolchain` and match every prebuilt input to it. rules_lang 0.7.0's atlas needs `v4.30.0-rc2`. |
 | A Lean version downloads with a warning | rules_lean pins checksums for `v4.29.1`, `v4.30.0-rc2` and `v4.32.2`; others are unverified. |
 | `lean_emit` or `lean_regen_test` is slow | Its `srcs` are compiled again in every action. Keep only the entry in `srcs`; pass the rest as a `lean_library` in `deps`. |
 | `decide` fails or runs out of heartbeats | The decision procedure does not reduce in the kernel (for example `String` equality, `List.mergeSort`) or the instance is too large. Prove with `simp` or split the claim; do not switch to `native_decide`. |

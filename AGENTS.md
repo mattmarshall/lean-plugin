@@ -18,5 +18,8 @@
   `python3 plugins/lean/hooks/proof_guard.py $(git ls-files '*.lean')`.
   After changing the plugin: `claude plugin validate --strict --profile directory plugins/lean`
   and `claude plugin validate --strict .claude-plugin/marketplace.json`.
+- Release: bump `version` in `plugins/lean/.claude-plugin/plugin.json` and
+  in the `lean` entry of `.claude-plugin/marketplace.json` together (strict
+  validation fails when they differ), and add a `CHANGELOG.md` section.
 - Use American English. Records that cross a process, language or file
   boundary get a `.proto` schema (see `plugins/lean/skills/translate/assets/proto/`).

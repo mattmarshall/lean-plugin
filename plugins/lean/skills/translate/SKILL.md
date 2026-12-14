@@ -129,7 +129,7 @@ verified values.
 Use `aion_emit` when two ports must agree on names and shapes, and you want
 Lean to be the only place they are written. State the contract as a
 `Polyglot.Core.Lir.Module` in Lean and emit it with rules_lang's built-in
-toolchains, `target = "typescript"` and `target = "python"` (rules_lang 0.6.0
+toolchains, `target = "typescript"` and `target = "python"` (rules_lang 0.7.0
 or later). Derive values from Lean (for example the strings Lean's `ToJson`
 writes) instead of typing them twice. Setup, the supported subset and the
 known limits are in `references/rules-lang.md`.

@@ -1,6 +1,6 @@
 # Contracts with rules_lang
 
-rules_lang (`bazel_dep(name = "rules_lang", version = "0.6.0")`, from the
+rules_lang (`bazel_dep(name = "rules_lang", version = "0.7.0")`, from the
 registry at `https://registry.tbzl.dev/`) projects a Lean value of type
 `Polyglot.Core.Lir.Module` into source code. The module is compiled against a
 prebuilt "atlas" of Lean libraries. The only rules_lang source a build
@@ -129,12 +129,15 @@ fails the build with a typed error instead of producing a comment.
 
 - Use `.named "bigint" []` for Lean integers. `.prim .int` is `number` in
   TypeScript and loses integers above 2^53.
-- Avoid `.enumDecl` for code that runs under Node's type stripping: TypeScript
-  `enum` is not erasable. Emit string constants and build the union type in
-  the port (`typeof ALLOW | typeof DENY`).
-- Through rules_lang 0.6.0, the TypeScript renderer writes a newline inside a
-  string literal verbatim, which is invalid TypeScript. Keep contract strings
-  on one line, or check the output; the Python renderer escapes them.
+- `target = "typescript"` writes `.enumDecl` as `export enum`, which Node's
+  type stripping rejects. For code that runs that way, use
+  `target = "@rules_lang//polyglot:typescript_erasable_aion_emit_toolchain"`
+  (rules_lang 0.7.0 or later), which writes a `const` object and a matching
+  type instead, or emit string constants and build the union type in the
+  port (`typeof ALLOW | typeof DENY`).
+- Use rules_lang 0.7.0 or later. Earlier versions write a newline inside a
+  TypeScript string literal verbatim, which is invalid TypeScript, and do not
+  indent interface members.
 - The Python renderer rejects what Python would not keep as written:
   duplicate or shadowing names, a type alias that names a later declaration,
   optional lambda parameters, `__x` fields, and `_x` or `mro` enum members.

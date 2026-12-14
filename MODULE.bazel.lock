@@ -316,8 +316,8 @@
     "https://registry.tbzl.dev/modules/rules_jvm_external/6.3/MODULE.bazel": "not found",
     "https://registry.tbzl.dev/modules/rules_jvm_external/6.7/MODULE.bazel": "not found",
     "https://registry.tbzl.dev/modules/rules_kotlin/1.9.6/MODULE.bazel": "not found",
-    "https://registry.tbzl.dev/modules/rules_lang/0.6.0/MODULE.bazel": "8ebfce9be3b8c320fb14d362326e8a1a24eee4592ce1898190cd5a16b5b670bb",
-    "https://registry.tbzl.dev/modules/rules_lang/0.6.0/source.json": "7ef6c9c30e7388b02db158b7dada0277fb1b6ca372943773fd84adc8ffb3a571",
+    "https://registry.tbzl.dev/modules/rules_lang/0.7.0/MODULE.bazel": "af4cd79a5f6b682d4bcff625b0856fefd7e8056f015503183112df50c0043fc1",
+    "https://registry.tbzl.dev/modules/rules_lang/0.7.0/source.json": "c53003b7939c95de74e12440dcd8ef30d8dc66e75ea5b7e7626db031ccf59f32",
     "https://registry.tbzl.dev/modules/rules_lean/0.7.2/MODULE.bazel": "7bc9041a744825f540dfeea40aba5faf56b4a17926b59205dd8d6828dca305b3",
     "https://registry.tbzl.dev/modules/rules_lean/0.7.3/MODULE.bazel": "f53040be8a9e0d334b999130d9a087f5a8b1b840987ddd442cb4fb9afdfc3ae9",
     "https://registry.tbzl.dev/modules/rules_lean/0.7.3/source.json": "958011efe3c09d8db7f605b7d71a691dded5f98ba008c75cec781f6cb9f01829",
@@ -423,8 +423,8 @@
     },
     "@@rules_lang+//lean:atlas.bzl%atlas_ext": {
       "general": {
-        "bzlTransitiveDigest": "f6yIhsY/4nFpHlhiLLBo4XiHPXQwar7mHa7TVJH2n4g=",
-        "usagesDigest": "yK7LYbH2SnccHLkaoU/YMyOUaQCJHhGEBoPBIVRAxYg=",
+        "bzlTransitiveDigest": "cXYQaca5WLR2puaOmOi4kgf8Vyasn79UetkzD5KRLok=",
+        "usagesDigest": "7p79AHWQ0OpzgwQcA+9r0xPjn9wICToU7Z5Xj4HDvoA=",
         "recordedInputs": [
           "REPO_MAPPING:rules_lang+,bazel_tools bazel_tools"
         ],
@@ -432,16 +432,16 @@
           "polyglot_atlas_linux_x86_64": {
             "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
             "attributes": {
-              "url": "https://github.com/tomato-bazel/rules_lang/releases/download/atlas-v0.3.5/polyglot_atlas-linux_x86_64.tar.gz",
-              "sha256": "9cb48a7ff003b4f90c3dbdc104f8a95745c10f4e345d1ee22a7cc71cfbc5aaa0",
+              "url": "https://github.com/tomato-bazel/rules_lang/releases/download/atlas-v0.3.6/polyglot_atlas-linux_x86_64.tar.gz",
+              "sha256": "6a2a24368aa7d7b0a179c8bf4f7c696cb7d9c1969fb49609c9ba30972ab926e2",
               "build_file_content": "exports_files([\".lean_root\"])\n\nfilegroup(\n    name = \"all\",\n    srcs = glob([\"**\"]),\n    visibility = [\"//visibility:public\"],\n)\n"
             }
           },
           "polyglot_atlas_darwin_arm64": {
             "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
             "attributes": {
-              "url": "https://github.com/tomato-bazel/rules_lang/releases/download/atlas-v0.3.5/polyglot_atlas-darwin_arm64.tar.gz",
-              "sha256": "901bb84966f5d7fe65ac7c0f35c3c3bc1555f3b26edebbb8c2715ab26ae36112",
+              "url": "https://github.com/tomato-bazel/rules_lang/releases/download/atlas-v0.3.6/polyglot_atlas-darwin_arm64.tar.gz",
+              "sha256": "277dde69e8e1240142da8cabb9db10c18aa485312110836617c471733c02f080",
               "build_file_content": "exports_files([\".lean_root\"])\n\nfilegroup(\n    name = \"all\",\n    srcs = glob([\"**\"]),\n    visibility = [\"//visibility:public\"],\n)\n"
             }
           }
@@ -451,7 +451,7 @@
     "@@rules_lean+//lean:lake.bzl%lake": {
       "general": {
         "bzlTransitiveDigest": "0WwmTDRLZgZWiRC1ZaJCIL6Do1Ijdq95h3PspwLaYgI=",
-        "usagesDigest": "umDeVnkrx/Aq7hHLELKO/DNpqW8VTuGPz9AugtVbYuU=",
+        "usagesDigest": "GXCXLJHO6Ts4cYflepir3FBAzNGOa90DyTW/XZeYasU=",
         "recordedInputs": [
           "FILE:@@//tools/lake/lean-toolchain ce4c4e3d87434b9663f46de25ce34b48a0cf0d392e0a320a0787b4674a2d7b61",
           "FILE:@@rules_lang+//lean/lean-toolchain ce4c4e3d87434b9663f46de25ce34b48a0cf0d392e0a320a0787b4674a2d7b61"

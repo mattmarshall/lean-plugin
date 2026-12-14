@@ -7,18 +7,18 @@ export const DENY = 'deny';
 
 /** `TokenBucket.Config`. Every count is a Lean Nat: whole and never negative. */
 export interface Config {
-// Most tokens the bucket holds.
-capacity: bigint;
+    // Most tokens the bucket holds.
+    capacity: bigint;
 
-// Tokens added per elapsed tick.
-refillPerTick: bigint;
+    // Tokens added per elapsed tick.
+    refillPerTick: bigint;
 }
 
 /** `TokenBucket.State`. */
 export interface State {
-// Tokens available now.
-tokens: bigint;
+    // Tokens available now.
+    tokens: bigint;
 
-// Tick of the last refill; never decreases (run_lastTick_mono).
-lastTick: bigint;
+    // Tick of the last refill; never decreases (run_lastTick_mono).
+    lastTick: bigint;
 }

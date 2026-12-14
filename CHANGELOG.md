@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.0 (2026-12-14)
+
+Requires rules_lang 0.7.0 for `aion_emit` contracts.
+
+- Python contracts use rules_lang's built-in `target = "python"`. The
+  plugin's own renderer, `LirPython.lean`, is removed from the translate
+  skill's assets; the emitted `contract.py` is unchanged.
+- rules_lang 0.7.0 pins atlas 0.3.6, which escapes TypeScript string
+  literals and indents interface members. The token bucket's `contract.ts`
+  is regenerated; only its indentation changed.
+- `references/rules-lang.md` drops the string-escaping caveat and points to
+  the new opt-in erasable TypeScript toolchain for `.enumDecl` under Node's
+  type stripping.
+- The marketplace entry now states the plugin version.
+
 ## 0.1.0 (2026-12-14)
 
 First release of the `lean` plugin.
