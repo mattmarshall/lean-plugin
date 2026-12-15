@@ -39,6 +39,12 @@
   this repository tests.
 - Release: bump `version` in `plugins/lean/.claude-plugin/plugin.json` and
   in the `lean` entry of `.claude-plugin/marketplace.json` together (strict
-  validation fails when they differ), and add a `CHANGELOG.md` section.
+  validation fails when they differ), and add a `CHANGELOG.md` section headed
+  `## <version> (<date>)`. Installed copies update only when the version
+  changes, so CI fails a pull request that changes `plugins/lean/` (other
+  than `evals/`) without a bump (`tools/release/check_version.sh`). Once
+  every check passes on `main`, CI's `release` job tags the commit
+  `v<version>` and publishes a GitHub release with that CHANGELOG section as
+  its notes. Nothing is tagged by hand.
 - Use American English. Records that cross a process, language or file
   boundary get a `.proto` schema (see `plugins/lean/skills/translate/assets/proto/`).

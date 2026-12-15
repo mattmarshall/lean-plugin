@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.2 (2026-12-14)
+
+- `plugin.json` names the plugin's icon and links its documentation and
+  issue tracker, for the Claude plugin directory listing.
+- The README explains updating: auto-update is off by default for
+  marketplaces added from GitHub.
+- Releases are tagged `v<version>` and published on GitHub with their
+  CHANGELOG section, so you can pin one:
+  `/plugin marketplace add mattmarshall/lean-plugin#v0.2.2`.
+
 ## 0.2.1 (2026-12-14)
 
 - `lean-project`: a Bazel-only project gets `assets/bazel/lakefile.lean` at

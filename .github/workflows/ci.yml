@@ -83,6 +83,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the version check diffs against the pull request's base
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
@@ -93,3 +95,28 @@ jobs:
           claude plugin validate --strict --profile directory plugins/lean
       - name: Project template pins the tested Bazel version
         run: cmp .bazelversion plugins/lean/skills/lean-project/assets/bazel/bazelversion
+      - name: Version and CHANGELOG
+        # On a pull request, also fail if the plugin changed without a version
+        # bump: installed copies update only when the version changes.
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: tools/release/check_version.sh "$BASE_SHA"
+
+  release:
+    # Once every check passes on main: if plugin.json's version has no tag
+    # yet, tag this commit v<version> and publish a GitHub release whose notes
+    # are that version's CHANGELOG.md section.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [bazel, lake, plugin]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: tools/release/release.sh "$GITHUB_SHA"

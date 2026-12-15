@@ -16,6 +16,20 @@ and Python 3.9 or later. Node 22.18 or later runs the TypeScript ports.
 Bazel is optional; the skills cover both Bazel (rules_lean, rules_lang) and
 Lake.
 
+### Updating
+
+Auto-update is off by default for marketplaces added from GitHub. Turn it on
+for `lean-plugin` under `/plugin` → Marketplaces, or update by hand:
+
+```
+claude plugin update lean@lean-plugin
+```
+
+To stay on one release, add the marketplace at its tag:
+`/plugin marketplace add mattmarshall/lean-plugin#v<version>`. Each release
+and its notes are on the
+[releases page](https://github.com/mattmarshall/lean-plugin/releases).
+
 ## What it adds
 
 | Piece | What it does |

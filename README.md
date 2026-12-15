@@ -10,7 +10,9 @@ Python and TypeScript programs that are checked against Lean.
 ```
 
 What the plugin adds, and what you need installed, is in
-[plugins/lean/README.md](plugins/lean/README.md).
+[plugins/lean/README.md](plugins/lean/README.md). Installed copies do not
+update on their own unless you turn on auto-update; see
+[Updating](plugins/lean/README.md#updating).
 
 ## Why
 
@@ -41,6 +43,7 @@ two without pretending a port inherits Lean's proofs:
 | `examples/balls-into-bins/` | An experiment: does choosing the less loaded of two bins lower the maximum load? Lean preregistration and design, runners in both languages, recorded results |
 | `tools/lake/`, `tools/node/` | Lean toolchain workspace and Node wrappers for Bazel |
 | `tools/icon/icon.svg` | Source of the plugin icon |
+| `tools/release/` | CI's version and CHANGELOG check, and the release job's script |
 
 The plugin's bundled examples and assets are copies of files Bazel tests here;
 `//:assets_in_sync_test` keeps them identical.
