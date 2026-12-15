@@ -19,9 +19,12 @@ Lake.
 ### Updating
 
 Auto-update is off by default for marketplaces added from GitHub. Turn it on
-for `lean-plugin` under `/plugin` → Marketplaces, or update by hand:
+for `lean-plugin` under `/plugin` → Marketplaces, or update by hand. Refresh
+the marketplace first (`claude plugin update` alone does not), then the
+plugin, and restart Claude Code:
 
 ```
+claude plugin marketplace update lean-plugin
 claude plugin update lean@lean-plugin
 ```
 
