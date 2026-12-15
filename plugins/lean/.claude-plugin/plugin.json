@@ -1,6 +1,6 @@
 {
   "name": "lean",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Outline problems and experiments in Lean 4, prove their properties, and translate them into Python and TypeScript programs that are checked against Lean. Works with Bazel (rules_lean, rules_lang) or Lake.",
   "author": {
     "name": "Matt Marshall"
@@ -8,6 +8,9 @@
   "homepage": "https://github.com/mattmarshall/lean-plugin",
   "repository": "https://github.com/mattmarshall/lean-plugin",
   "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/mattmarshall/lean-plugin/blob/main/plugins/lean/README.md",
+  "supportUrl": "https://github.com/mattmarshall/lean-plugin/issues",
   "keywords": [
     "lean",
     "lean4",
