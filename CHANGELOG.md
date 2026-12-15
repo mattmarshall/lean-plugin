@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.1 (2026-12-14)
 
 - `lean-project`: a Bazel-only project gets `assets/bazel/lakefile.lean` at
   its root, with `srcDir` set to the Lean package, plus a copy of
