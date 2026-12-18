@@ -26,7 +26,7 @@ two without pretending a port inherits Lean's proofs:
 - Each port must reproduce every vector, and a **mutation test** proves the
   vectors can catch realistic bugs.
 - Names, constants and record shapes are written once in Lean and emitted with
-  [rules_lang](https://registry.tbzl.dev/) (`aion_emit`) as TypeScript and
+  [rules_lang](https://registry.tbzl.dev/) (`gnomon_emit`) as TypeScript and
   Python.
 - Experiments are **preregistered** in Lean (design, hypothesis, decision
   rule); runners read the design Lean printed and check themselves against

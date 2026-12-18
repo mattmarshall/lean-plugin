@@ -1,6 +1,6 @@
 ---
 name: translate
-description: Translate a Lean 4 outline or experiment into runnable Python or TypeScript that is checked against Lean. Lean emits conformance vectors that the port must reproduce exactly; rules_lang (aion_emit) generates shared contracts such as names, constants and record types; Bazel or plain scripts run the checks. Use when turning a Lean model into code, porting Lean definitions, generating types or constants from Lean, writing an experiment runner, or when a port disagrees with Lean.
+description: Translate a Lean 4 outline or experiment into runnable Python or TypeScript that is checked against Lean. Lean emits conformance vectors that the port must reproduce exactly; rules_lang (gnomon_emit) generates shared contracts such as names, constants and record types; Bazel or plain scripts run the checks. Use when turning a Lean model into code, porting Lean definitions, generating types or constants from Lean, writing an experiment runner, or when a port disagrees with Lean.
 argument-hint: "<Lean module or definitions> [python|typescript|both]"
 ---
 
@@ -16,7 +16,7 @@ rather than retyped.
 | What crosses into the other language | Use | What you can then claim |
 |---|---|---|
 | Behavior: functions, procedures, algorithms | **A.** Hand translation, checked by Lean conformance vectors | The port agrees with Lean on every vector. The theorems hold for the port only as far as the vectors reach. |
-| A contract: names, constants, record shapes, docs | **B.** rules_lang `aion_emit` from a Lean `Lir.Module` | The contract is Lean's; a drift test fails when a committed copy is stale. |
+| A contract: names, constants, record shapes, docs | **B.** rules_lang `gnomon_emit` from a Lean `Lir.Module` | The contract is Lean's; a drift test fails when a committed copy is stale. |
 | A whole file: a table, fixtures, a design record | **C.** A Lean `main` that prints it (`lean_emit`, `lean_regen_test`, `lake exe`) | The file is Lean's output. |
 | Exactness matters more than speed or deployment | **D.** Call a Lean binary (`lean_binary` or `lake build`) over JSON on stdin and stdout | It is Lean. |
 
@@ -126,7 +126,7 @@ verified values.
 
 ## B. Contracts with rules_lang
 
-Use `aion_emit` when two ports must agree on names and shapes, and you want
+Use `gnomon_emit` when two ports must agree on names and shapes, and you want
 Lean to be the only place they are written. State the contract as a
 `Polyglot.Core.Lir.Module` in Lean and emit it with rules_lang's built-in
 toolchains, `target = "typescript"` and `target = "python"` (rules_lang 0.7.0

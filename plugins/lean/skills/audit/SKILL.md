@@ -44,7 +44,7 @@ purpose in a scratch copy or a throwaway branch, then restore it.
   copy.
 - Break the port in one place (a truncating subtraction, a tie-break) and run
   its test. It must fail. Record how many vectors caught it.
-- Generated contracts (rules_lang `aion_emit`) have drift tests, and the code
+- Generated contracts (rules_lang `gnomon_emit`) have drift tests, and the code
   that uses them is exercised by a test.
 - Floats cross the boundary by bits, not text; integers above 2^53 are not
   passed through JavaScript `number`.

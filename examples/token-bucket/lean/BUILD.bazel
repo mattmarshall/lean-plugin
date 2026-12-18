@@ -1,5 +1,5 @@
 load("@bazel_skylib//rules:diff_test.bzl", "diff_test")
-load("@rules_lang//polyglot:aion.bzl", "aion_emit", "aion_spec")
+load("@rules_lang//polyglot:gnomon.bzl", "gnomon_emit", "gnomon_spec")
 load("@rules_lean//lean:lean.bzl", "lean_axiom_test", "lean_library", "lean_regen_test")
 
 package(default_visibility = ["//examples/token-bucket:__subpackages__"])
@@ -59,14 +59,14 @@ lean_regen_test(
 # The shared contract (names, record shapes, decision strings), stated once in
 # Lean and emitted through rules_lang's built-in TypeScript and Python
 # toolchains.
-aion_spec(
+gnomon_spec(
     name = "contract_spec",
     srcs = ["TokenBucket/Contract.lean"],
     module = "TokenBucket.Contract",
     symbol = "contract",
 )
 
-aion_emit(
+gnomon_emit(
     name = "contract_ts",
     out = "contract.ts",
     spec = ":contract_spec",
@@ -74,7 +74,7 @@ aion_emit(
     deps = [":token_bucket"],
 )
 
-aion_emit(
+gnomon_emit(
     name = "contract_py",
     out = "contract.py",
     spec = ":contract_spec",

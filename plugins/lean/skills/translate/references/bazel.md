@@ -4,7 +4,7 @@ One package per language next to the Lean package:
 
 ```
 pkg/
-  lean/        BUILD.bazel: lean_library, lean_axiom_test, lean_regen_test, aion_emit
+  lean/        BUILD.bazel: lean_library, lean_axiom_test, lean_regen_test, gnomon_emit
   vectors/     pkg.jsonl (committed), BUILD.bazel: exports_files
   python/      the port, conformance test, BUILD.bazel: py_test
   typescript/  the port, conformance test, BUILD.bazel: sh_test with Node

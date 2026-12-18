@@ -30,7 +30,7 @@
 
 ## 0.2.0 (2026-12-14)
 
-Requires rules_lang 0.7.0 for `aion_emit` contracts.
+Requires rules_lang 0.7.0 for `gnomon_emit` contracts.
 
 - Python contracts use rules_lang's built-in `target = "python"`. The
   plugin's own renderer, `LirPython.lean`, is removed from the translate
